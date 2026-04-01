@@ -11,7 +11,9 @@ services:
     restart: unless-stopped
 
   php:
-    image: php:8.3-fpm
+    build:
+      context: .
+      dockerfile: php/Dockerfile
     volumes:
       - ./src:/var/www/html
     depends_on:
